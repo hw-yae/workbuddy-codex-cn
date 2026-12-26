@@ -2,7 +2,7 @@
 
 在 Windows 的 Codex 桌面端使用独立的 WorkBuddy 对话。原有 GPT 对话继续走原来的提供商。在同一条 WorkBuddy 对话里，你可以换模型、选择思考强度和上下文预算，保留聊天记录。
 
-[下载 Windows 安装包](https://github.com/hw-yae/workbuddy-codex-cn/releases/latest/download/WorkBuddy-Codex-CN-v1.0.0-Windows.zip) · [版本和校验值](https://github.com/hw-yae/workbuddy-codex-cn/releases/latest) · [报告问题](https://github.com/hw-yae/workbuddy-codex-cn/issues) · [MIT 许可证](LICENSE)
+[下载 Windows 安装包](https://github.com/hw-yae/workbuddy-codex-cn/releases/download/v1.0.0/WorkBuddy-Codex-CN-v1.0.0-Windows.zip) · [版本和校验值](https://github.com/hw-yae/workbuddy-codex-cn/releases/latest) · [报告问题](https://github.com/hw-yae/workbuddy-codex-cn/issues) · [MIT 许可证](LICENSE)
 
 > 非官方社区项目。每位使用者需自行登录 WorkBuddy 国内版，模型调用可能消耗账号积分。请先阅读下方的使用风险。
 
@@ -79,7 +79,7 @@ Get-FileHash -Algorithm SHA256 .\WorkBuddy-Codex-CN-v1.0.0-Windows.zip
 
 ## 开发与测试
 
-项目基于 [cbzhang86/workbuddy-codex-bridge](https://github.com/cbzhang86/workbuddy-codex-bridge/tree/b4db8b8820a20102a91b3a7b23a134d8dd4c2307) 修改，保留上游 [MIT 许可证与附加声明](LICENSE)。本分支增加 Windows 独立提供商、账号隔离、会话面板、启动器、文本子代理和安装回退。协议参考项目的归属见 [constants.js](src/constants.js)。
+项目基于 [cbzhang86/workbuddy-codex-bridge](https://github.com/cbzhang86/workbuddy-codex-bridge/tree/b4db8b8820a20102a91b3a7b23a134d8dd4c2307) 修改，保留上游 [MIT 许可证](LICENSE) 与[附加声明](NOTICE.md)。本分支增加 Windows 独立提供商、账号隔离、会话面板、启动器、文本子代理和安装回退。协议参考项目的归属见 [constants.js](src/constants.js)。
 
 以下测试使用临时目录和模拟上游。安装测试需要实际 Codex CLI，不需要登录腾讯。
 

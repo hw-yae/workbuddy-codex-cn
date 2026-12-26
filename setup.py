@@ -30,7 +30,7 @@ END = '# --- WorkBuddy CN managed section (end) ---'
 TABLES = (('plugins', PLUGIN), ('marketplaces','workbuddy-cn'), ('model_providers','workbuddy_cn'))
 PORT = 10100
 FILES = (
-    'LICENSE','package.json','.agents/plugins/marketplace.json','bin/login.js','bin/wb-bridge.js','bin/new_chat.pyw',
+    'LICENSE','NOTICE.md','package.json','.agents/plugins/marketplace.json','bin/login.js','bin/wb-bridge.js','bin/new_chat.pyw',
     'src/codex-config.js','src/constants.js','src/credentials.js','src/local.js','src/responses.js','src/upstream.js',
     'src/panel/budget.mjs','src/panel/link.mjs','src/panel/panel.mjs','src/panel/ui.html',
     'plugin/.codex-plugin/plugin.json','plugin/mcp-server.js','plugin/skills/workbuddy-bridge/SKILL.md',
