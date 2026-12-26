@@ -1,0 +1,20 @@
+{
+  "name": "workbuddy-cn",
+  "interface": {
+    "displayName": "WorkBuddy for Codex (CN)"
+  },
+  "plugins": [
+    {
+      "name": "wb-cn",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

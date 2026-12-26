@@ -1,0 +1,17 @@
+{
+  "name": "wb-cn",
+  "version": "1.0.0",
+  "description": "WorkBuddy 国内版，独立模型提供商。使用腾讯网页授权，保留原 OpenAI 默认模型和路由。",
+  "author": "WorkBuddy for Codex CN contributors",
+  "license": "MIT",
+  "displayName": "WorkBuddy for Codex 国内版",
+  "shortDescription": "单独接入国内版 WorkBuddy 模型",
+  "category": "Models",
+  "capabilities": [
+    "model-provider",
+    "gateway-lifecycle"
+  ],
+  "websiteURL": "https://github.com/hw-yae/workbuddy-codex-cn",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>WorkBuddy · 对话设置</title>
+<style nonce="__NONCE__">
+:root {
+  color-scheme: light dark;
+  --bg:#fafaf9; --paper:#fff; --text:#202321; --quiet:#666b68; --line:#e3e5e2;
+  --soft:#f0f2ef; --accent:#126c55; --accent-soft:#e7f4ed; --warn:#96550a;
+  --danger:#aa3535; --danger-soft:#fcedeb; --shadow:0 1px 3px #10251914;
+  font:14px/1.55 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;
+  background:var(--bg); color:var(--text);
+}
+@media(prefers-color-scheme:dark){
+  :root {--bg:#191a1a;--paper:#232525;--text:#f1f3f1;--quiet:#adb4b0;--line:#393d3a;
+    --soft:#303331;--accent:#85debe;--accent-soft:#203e34;--warn:#f5c47c;
+    --danger:#ffada4;--danger-soft:#402a29;--shadow:0 1px 3px #0003}
+}
+*{box-sizing:border-box}
+body,h1,h2,p,dl,dd,fieldset,legend{margin:0;padding:0}
+body{min-width:0}
+main{max-width:540px;margin:auto;padding:clamp(12px,4vw,22px);padding-bottom:30px}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;background:var(--paper);cursor:pointer}
+button{min-height:36px;padding:6px 12px;font-weight:550}
+button:disabled,select:disabled{cursor:default}
+button:disabled{opacity:.5}
+button:not(:disabled):hover,select:not(:disabled):hover{filter:brightness(.95)}
+button:focus-visible,select:focus-visible,input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+svg{display:block;flex-shrink:0;width:17px;height:17px}
+[hidden]{display:none!important}
+header,.row,.actions,.brand,.field-title,.right{display:flex;align-items:center;gap:8px}
+header,.row,.field-title{justify-content:space-between}
+.brand{font-size:13px;color:var(--accent);font-weight:650;letter-spacing:.15px}
+header button{font-size:12px;gap:5px;padding:3px 5px;min-height:32px;background:transparent;border-color:transparent;color:var(--quiet)}
+header button:hover{color:var(--text)}
+header button svg{width:14px;height:14px}
+h1{font-size:clamp(18px,5.1vw,21px);line-height:1.4;letter-spacing:-.3px;overflow-wrap:anywhere;margin:9px 0 8px}
+.tag{display:inline-flex;gap:5px;align-items:center;padding:3px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:580}
+.tag:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.tag[data-follow="true"]{background:var(--soft);color:var(--quiet)}
+#state{font-size:12px;color:var(--quiet);text-align:right;overflow-wrap:anywhere}
+#state[data-unsaved="true"]{color:var(--warn)}
+.intro,.hint,.note,dt,time,.secondary{font-size:12px;color:var(--quiet)}
+.intro{margin-top:9px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:clamp(12px,3.6vw,18px);margin-top:15px}
+fieldset{border:none;min-width:0}
+fieldset[disabled]{opacity:.6}
+legend,label.title,h2{font-size:14px;font-weight:620}
+legend,.field-title{margin-bottom:8px}
+select{width:100%;min-width:0;padding:9px 8px;line-height:1.5;height:42px;text-overflow:ellipsis;font-size:13px}
+#picker>fieldset{margin-top:17px}
+.choices{display:flex;padding:3px;gap:3px;flex-wrap:wrap;border-radius:10px;background:var(--soft)}
+.choices label{position:relative;min-width:0;flex:1 0 43px;cursor:pointer}
+.choices input{position:absolute;width:1px;height:1px;opacity:0}
+.choices span{display:flex;align-items:center;justify-content:center;padding:6px 3px;font-size:13px;border-radius:7px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.choices input:checked+span{background:var(--paper);color:var(--text);font-weight:620;box-shadow:var(--shadow)}
+.choices label:hover span{color:var(--text)}
+.choices:has(:only-child) label{cursor:default}
+.hint{line-height:1.65;margin-top:7px}
+#windowInfo[data-low="true"]{color:var(--warn)}
+.actions{margin-top:17px}
+.actions button{font-size:13px;padding:8px 10px;min-height:39px}
+#apply{flex:1;background:var(--text);color:var(--bg);border-color:var(--text)}
+#reset{color:var(--quiet);padding-inline:9px}
+.note{margin-top:8px;line-height:1.6}
+.details{margin-top:20px;padding:0 3px}
+h2{font-size:13px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;margin-top:10px;align-items:baseline}
+dd{font-size:13px;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+hr{height:1px;border:0;background:var(--line);margin:15px 0}
+#lastStatus{font-size:12px;color:var(--accent)}
+#lastStatus[data-failed="true"]{color:var(--danger)}
+#lastResult{font-size:13px;overflow-wrap:anywhere;margin:6px 0 3px}
+#alert{padding:10px 12px;border-radius:10px;font-size:13px;background:var(--danger-soft);color:var(--danger);margin-top:12px;overflow-wrap:anywhere}
+#loading{margin-top:30px;color:var(--quiet);font-size:13px;text-align:center}
+#loading:before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;vertical-align:-3px}
+@media(prefers-reduced-motion:no-preference){#loading:before,header button[disabled] svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+@media(max-width:310px){.actions{flex-wrap:wrap}.actions button{font-size:12px;padding-inline:8px}#reset{padding-inline:6px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 5h5m4 0h7M2 15h9m4 0h3"/><circle cx="9" cy="5" r="2"/><circle cx="13" cy="15" r="2"/>
+      </svg>
+      WorkBuddy · 对话设置
+    </div>
+    <button type="button" id="refresh" class="right" aria-label="刷新当前状态">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 9a7 7 0 1 0-1.6 5.5M17 3v6h-6"/>
+      </svg>刷新
+    </button>
+  </header>
+  <div id="alert" role="alert" hidden></div>
+  <p id="loading" role="status">正在读取会话设置…</p>
+  <div id="content" hidden>
+    <h1 id="title"></h1>
+    <div class="row">
+      <span class="tag" id="mode"></span>
+      <span id="state" role="status" aria-live="polite"></span>
+    </div>
+    <p class="intro">设置只影响这条对话。启用后以本面板为准，从下一轮消息起生效。</p>
+    <form class="card" id="form">
+      <fieldset id="picker">
+        <div class="field-title">
+          <label class="title" for="model">模型</label>
+          <span class="secondary" id="cost"></span>
+        </div>
+        <select id="model" required></select>
+        <fieldset><legend>思考强度</legend><div class="choices" id="efforts"></div></fieldset>
+        <fieldset>
+          <legend>上下文预算</legend>
+          <div class="choices" id="contexts"></div>
+          <p class="hint" id="windowInfo"></p>
+          <p class="hint">网关按估算值保留最近的完整轮次。超出预算时，较早的轮次不会发往模型，原记录仍在。</p>
+        </fieldset>
+      </fieldset>
+      <div class="actions">
+        <button id="reset" type="button">跟随 Codex</button>
+        <button id="apply" type="submit">保存设置</button>
+      </div>
+      <p class="note" id="note"></p>
+    </form>
+    <section class="details">
+      <h2>当前生效设置</h2>
+      <dl>
+        <dt>模型</dt><dd id="currentModel"></dd>
+        <dt>思考强度</dt><dd id="currentEffort"></dd>
+        <dt>输入预算上限</dt><dd id="currentContext"></dd>
+        <dt>Codex 可用窗口</dt><dd id="window"></dd>
+      </dl>
+      <hr>
+      <div class="row"><h2>上次请求</h2><span id="lastStatus"></span></div>
+      <p id="lastResult"></p>
+      <time id="lastTime"></time>
+    </section>
+  </div>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const token='__TOKEN__';
+const url=location.pathname.replace(/\/+$/,'')+'/settings';
+const el=id=>document.getElementById(id);
+const labels={auto:'模型默认',none:'无',minimal:'极低',low:'低',medium:'中',high:'高',xhigh:'很高',max:'最高',ultra:'超高',persistent:'持续'};
+const effortLabel=v=>labels[v]||v||'未记录';
+const number=v=>Number(v).toLocaleString('zh-CN');
+const compact=v=>v%1000000===0?(v/1000000)+'M':v%1000===0?(v/1000)+'K':number(v);
+const budget=v=>v>0?number(v)+' tokens':'未记录';
+const price=m=>m.price==null?'倍率未知':'×'+Number(m.price).toFixed(2);
+let data=null, busy=false, changed=false, conflicts=false;
+const nameOf=m=>data.models.some(other=>m.id!==other.id&&other.name===m.name)?m.name+' ('+m.id+')':m.name;
+const find=id=>data.models.find(m=>m.id===id);
+const display=id=>find(id)?nameOf(find(id)):(id||'未记录');
+function error(message=''){
+  el('alert').textContent=message;
+  el('alert').hidden=!message;
+}
+function picked(name){
+  const radio=document.querySelector('input[name="'+name+'"]:checked');
+  return radio?radio.value:null;
+}
+function selection(){return {model:el('model').value,effort:picked('effort'),context:Number(picked('context'))};}
+function same(a,b){return a.model===b.model&&a.effort===b.effort&&a.context===b.context;}
+function buttons(name,values,selected,formatter){
+  const parent=el(name+'s');
+  parent.replaceChildren();
+  for(const value of values){
+    const label=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span');
+    input.type='radio';input.name=name;input.value=String(value);input.checked=value===selected;
+    text.textContent=formatter(value);
+    label.append(input,text);parent.append(label);
+  }
+}
+function options(m,choice){
+  const first=(all,wanted,fallback)=>all.includes(wanted)?wanted:all.includes(fallback)?fallback:all[0];
+  buttons('effort',m.efforts,first(m.efforts,choice.effort,m.defaultEffort),effortLabel);
+  buttons('context',m.contexts,first(m.contexts,choice.context,m.defaultContext),compact);
+  el('cost').textContent='积分倍率 '+price(m);
+}
+function controls(){
+  const unavailable=!data||!data.models.length||conflicts;
+  el('refresh').disabled=busy;
+  el('picker').disabled=busy||unavailable;
+  el('reset').disabled=busy||!data||!data.custom||conflicts;
+  el('apply').disabled=busy||unavailable||!picked('effort')||!picked('context')||(data.custom&&!data.invalid&&!changed);
+}
+function sync(message){
+  const chosen=selection();
+  changed=!same(chosen,data.effective);
+  el('state').textContent=message||(changed?'有未保存的更改':data.custom?'已保存':'未启用覆盖');
+  el('state').dataset.unsaved=String(changed);
+  el('apply').textContent=data.custom?'保存设置':'启用并保存';
+  el('note').textContent=data.custom?'选「跟随 Codex」可取消面板覆盖。':'当前由 Codex 控制。保存后启用本面板设置。';
+  const smaller=data.window>0&&chosen.context>data.window;
+  el('windowInfo').dataset.low=String(smaller);
+  el('windowInfo').textContent=smaller?
+    '所选上限高于 Codex 最近记录的 '+number(data.window)+' tokens，实际可用上下文可能更小。':
+    '这是网关保留的输入预算上限。实际可用上下文还受 Codex 和模型窗口限制。';
+  controls();
+}
+function render(next,message,existing){
+  if(!next||!Array.isArray(next.models)||!next.effective||next.revision==null)throw Error('设置数据不完整，请刷新重试。');
+  data=next;conflicts=false;
+  if(data.invalid)error('之前的型号或档位已不可用，请重新选择并保存。');
+  const a=data.effective;
+  el('title').textContent=data.title||'当前 WorkBuddy 对话';
+  el('mode').textContent=data.custom?'面板已启用':'跟随 Codex';
+  el('mode').dataset.follow=String(!data.custom);
+  el('model').replaceChildren();
+  for(const m of data.models)el('model').add(new Option(nameOf(m)+' · '+price(m),m.id));
+  const target=existing||a;
+  const m=find(target.model)||find(a.model)||data.models[0];
+  if(m){
+    el('model').value=m.id; options(m,target);
+  }else{
+    el('efforts').replaceChildren();el('contexts').replaceChildren();el('cost').textContent='';
+    error('当前没有可用模型，请确认 WorkBuddy 连接后刷新。');
+  }
+  el('currentModel').textContent=data.invalid?'待重新选择':display(a.model);
+  el('currentEffort').textContent=effortLabel(a.effort);
+  el('currentContext').textContent=data.custom?budget(a.context):'跟随 Codex';
+  el('window').textContent=data.window>0?budget(data.window):'暂无记录';
+  const last=data.last;
+  el('lastStatus').textContent=last?({sent:'已发送',completed:'已完成',failed:'失败'}[last.status]||''):'';
+  el('lastStatus').dataset.failed=String(last?.status==='failed');
+  el('lastResult').textContent=last?[display(last.model),effortLabel(last.effort),last.context?budget(last.context):'跟随 Codex'].join(' · '):'暂无请求记录。发送消息后可刷新查看。';
+  if(last?.omitted)el('lastResult').textContent+='。本次省略了较早的 '+last.omitted+' 轮内容。';
+  const date=last?.at?new Date(last.at):null;
+  el('lastTime').textContent=date&&!isNaN(date)?date.toLocaleString('zh-CN',{hour12:false}):'';
+  el('lastTime').hidden=!el('lastTime').textContent;
+  el('content').hidden=false;
+  sync(message);
+}
+async function request(body){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
+  try{
+    const headers={'X-WB-Panel':token};
+    if(body)headers['Content-Type']='application/json';
+    const resp=await fetch(url,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,
+      cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});
+    const result=await resp.json().catch(()=>null);
+    if(!resp.ok)throw Object.assign(Error(result?.error||'暂时无法读取设置，请刷新重试。'),{code:resp.status});
+    return result;
+  }finally{clearTimeout(timer);}
+}
+async function update(body){
+  if(busy)return;
+  const draft=!body&&changed&&!conflicts?selection():null;
+  busy=true;controls();error();
+  el('loading').hidden=!!data;
+  el('state').textContent=body?'保存中…':'刷新中…';
+  try{
+    const next=await request(body);
+    const moved=draft&&next?.revision!==data.revision;
+    render(next,body?(body.reset?'已恢复跟随':'已保存，下轮生效'):null,moved?null:draft);
+    if(moved)error('设置已在其他位置更新，已载入最新版，请重新确认。');
+  }catch(e){
+    if(e.code===409){
+      conflicts=true;
+      try{render(await request());error('设置已在其他位置更改，已重新载入。请确认后再保存。');}
+      catch{el('state').textContent='需要刷新';error('读取最新设置失败，请刷新后再操作。');}
+    }else{
+      el('state').textContent=body?'保存未确认':'刷新失败';
+      error(e.name==='AbortError'?'请求超时，请刷新确认当前设置。':e instanceof TypeError?'无法连接本地网关，请确认服务运行后刷新。':e.message);
+    }
+  }finally{
+    busy=false;el('loading').hidden=true;controls();
+  }
+}
+el('picker').addEventListener('change',event=>{
+  if(busy||!data)return;
+  error();
+  if(event.target===el('model')){
+    const m=find(el('model').value);
+    options(m,m.id===data.effective.model?data.effective:{});
+  }
+  sync();
+});
+el('form').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!el('apply').disabled)update({revision:data.revision,...selection()});
+});
+el('reset').addEventListener('click',()=>update({revision:data.revision,reset:true}));
+el('refresh').addEventListener('click',()=>update());
+update();
+</script>
+</body>
+</html>

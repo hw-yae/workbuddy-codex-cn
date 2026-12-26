@@ -1,0 +1,24 @@
+# Runtime files stay local
+/state/
+/backups/
+/runtime.json
+/install.json
+/plugin/.mcp.json
+*.key
+*.dpapi
+*.sqlite*
+*.jsonl
+*.log
+*.toml
+*.id
+*.tmp
+*.new
+*.zip
+.env*
+__pycache__/
+*.py[cod]
+node_modules/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
